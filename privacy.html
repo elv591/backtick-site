@@ -18,30 +18,55 @@
 <body>
 <p class="prompt">$ cat privacy.txt</p>
 <h1>PRIVACY POLICY</h1>
-<p>Effective August 2026 · applies to Backtick, the terminal-widgets app by Elvis Mederos.</p>
+<p>Updated December 2026 for Backtick 2.0 · applies to Backtick for iPhone, iPad and Mac, the terminal-widgets app by Elvis Mederos.</p>
 <hr>
 <h2>The short version</h2>
 <p>The app collects nothing. There is no server, no account, no analytics, no
 tracking, and no third-party SDK. Nothing you do in the app is transmitted to
-the developer or anyone else.</p>
+the developer.</p>
 <h2>What the app reads, and where it stays</h2>
 <ul>
-  <li><strong>Calendar and reminders</strong> — read on your device through
+  <li><strong>Calendar and reminders</strong>: read on your device through
       Apple's EventKit, only to draw them in your widgets. Never transmitted.</li>
-  <li><strong>Location</strong> — an approximate coordinate is used to request
+  <li><strong>Location</strong>: an approximate coordinate is used to request
       local weather from Apple Weather (WeatherKit), via Apple's own framework
       under Apple's <a href="https://weatherkit.apple.com/legal-attribution.html">terms</a>.
       The developer never receives it.</li>
-  <li><strong>Motion</strong> — steps, walking distance and flights climbed
+  <li><strong>Motion</strong> (iPhone): steps, walking distance and flights climbed
       are read on-device from the motion coprocessor (Apple's CoreMotion
       pedometer), only to draw them in your widgets. Motion data is never
-      transmitted anywhere and is never used for
-      any other purpose.</li>
-  <li><strong>Device stats</strong> — battery, storage and uptime are read
-      locally for the system panel.</li>
+      transmitted anywhere and is never used for any other purpose.</li>
+  <li><strong>Device stats</strong>: battery, storage and uptime are read
+      locally for the system panel. On a Mac, processor, memory and network
+      use are read the same way, on the Mac, for the cpu, memory and network
+      widgets.</li>
+  <li><strong>Git folders</strong> (Mac): if you add a repository in Setup,
+      Backtick reads its branch and recent commit messages from the folder's
+      .git directory, only to show them in your widgets. It only reads, only
+      the folders you pick, and nothing from them leaves your Mac.</li>
 </ul>
-<p>All of it lives on your device (and in the app's private App Group storage
-shared with its own widgets). Deleting the app deletes everything.</p>
+<p>All of it lives on your device, in the app's private storage shared with
+its own widgets.</p>
+<h2>iCloud sync</h2>
+<p>Your layouts, habits, note, values, themes and sources can follow you to your
+other devices. They travel through iCloud key-value storage in your own iCloud
+account, under Apple's iCloud terms. The developer has no access to it and no
+copy of it. Sync is on by default and can be turned off on each device in
+Setup.</p>
+<h2>Addresses you give it</h2>
+<p>The git log, curl and status widgets connect only to the addresses you
+enter (GitHub, your own sites and APIs), straight from your device. An optional
+GitHub token is kept in your device's keychain and sent only to GitHub.</p>
+<h2>Deleting</h2>
+<p>Deleting the app from an iPhone or iPad deletes what it stored there. A
+saved GitHub token can stay in the device's keychain, so tap "forget token" in
+Setup · git log first. On a Mac, macOS can keep the app's data folder after you
+delete the app; you can remove it from your Library's Containers and Group
+Containers folders.</p>
+<p>To remove
+the synced copy from your iCloud account, use Setup · icloud sync · remove
+the icloud copy. Sync then switches off on your other devices too, and
+everything already on each device stays there.</p>
 <h2>Purchases</h2>
 <p>The one-time Pro unlock is processed entirely by Apple. The developer sees
 only Apple's standard anonymized sales reporting.</p>
